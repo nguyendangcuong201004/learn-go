@@ -24,6 +24,12 @@ func main() {
 	futureValue := investmentAmount * math.Pow((1+expectedReturnRate/100), years)
 	furtureRealValue := futureValue / math.Pow((1+inflationRate/100), years)
 
-	fmt.Printf("Future Value: %.2f\nFuture Real Value: %.2f\n", futureValue, furtureRealValue)
+	// formattedRV := fmt.Sprintf("Future Value: %.2f\n", futureValue)
+	// formattedRealRV := fmt.Sprintf("Future Real Value: %.2f\n", furtureRealValue)
+	// fmt.Print(formattedRV)
+	// fmt.Print(formattedRealRV)
+	// fmt.Printf("Future Value: %.2f\nFuture Real Value: %.2f\n", futureValue, furtureRealValue)
+	fmt.Printf(`Future Value: %.2f
+	Future Real Value: %.2f`, futureValue, furtureRealValue)
 
 }
