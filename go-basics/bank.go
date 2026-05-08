@@ -1,39 +1,16 @@
 package main
 
 import (
-	"errors"
 	"fmt"
-	"os"
-	"strconv"
+
+	"example.com/bank/fileops"
 )
 
 const accountBalanceFile = "balance.txt"
 
-func writeBalanceToFile(balance float64) {
-	balanceText := fmt.Sprint(balance)
-	os.WriteFile("balance.txt", []byte(balanceText), 0644)
-}
-
-func getBalanceFromFile() (float64, error) {
-	data, err := os.ReadFile(accountBalanceFile)
-
-	if err != nil {
-		return 1000, errors.New("Failed to file balance file.")
-	}
-
-	balanceText := string(data)
-	balance, err := strconv.ParseFloat(balanceText, 64)
-
-	if err != nil {
-		return 1000, errors.New("Failed to parse from balance text to float value.")
-	}
-
-	return balance, nil
-}
-
 func main() {
 
-	accountBalance, err := getBalanceFromFile()
+	accountBalance, err := fileops.GetFLoatFromFile(accountBalanceFile, 1000)
 	if err != nil {
 		fmt.Println("ERROR")
 		fmt.Println(err)
@@ -117,7 +94,7 @@ func main() {
 
 			accountBalance += deposit
 			fmt.Println("Balance updated! New amount:", accountBalance)
-			writeBalanceToFile(accountBalance)
+			fileops.WriteFloatToFile(accountBalance, accountBalanceFile)
 		case 3:
 			fmt.Print("Your withdraw: ")
 			var withdraw float64
@@ -133,7 +110,7 @@ func main() {
 			} else {
 				accountBalance -= withdraw
 				fmt.Println("Balance updated! New amount:", accountBalance)
-				writeBalanceToFile(accountBalance)
+				fileops.WriteFloatToFile(accountBalance, accountBalanceFile)
 			}
 		default:
 			fmt.Println("Goodbye!")
