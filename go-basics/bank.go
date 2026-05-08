@@ -38,7 +38,7 @@ func main() {
 		fmt.Println("ERROR")
 		fmt.Println(err)
 		fmt.Println("-----------------------------")
-		panic("Can't continue, sorry.")
+		// panic("Can't continue, sorry.")
 	}
 
 	// for {
@@ -94,14 +94,7 @@ func main() {
 	// }
 
 	for {
-		fmt.Println("============================")
-		fmt.Println("Welcome to Go Bank!")
-		fmt.Println("What do you want to do?")
-		fmt.Println("1. Check balance")
-		fmt.Println("2. Deposit money")
-		fmt.Println("3. Withdraw money")
-		fmt.Println("4. Exit")
-		fmt.Println("============================")
+		presentOptions()
 
 		var choice int
 		fmt.Print("Your choice: ")
