@@ -10,7 +10,29 @@ type User struct {
 	firstName string
 	lastName  string
 	birthDate string
-	createdAi time.Time
+	createdAt time.Time
+}
+
+type Admin struct {
+	email    string
+	password string
+	User
+}
+
+func NewAdmin(email, password string) (*Admin, error) {
+	if email == "" || password == "" {
+		return nil, errors.New("Email and password are required!")
+	}
+	return &Admin{
+		email:    email,
+		password: password,
+		User: User{
+			firstName: "ADMIN",
+			lastName:  "ADMIN",
+			birthDate: "____",
+			createdAt: time.Now(),
+		},
+	}, nil
 }
 
 func New(firstName, lastName, birthDate string) (*User, error) {
@@ -22,7 +44,7 @@ func New(firstName, lastName, birthDate string) (*User, error) {
 		firstName: firstName,
 		lastName:  lastName,
 		birthDate: birthDate,
-		createdAi: time.Now(),
+		createdAt: time.Now(),
 	}, nil
 }
 

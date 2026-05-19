@@ -11,6 +11,11 @@ func main() {
 	lastName := getUserData("Your last name: ")
 	birthDate := getUserData("Your  birthdate (DD/MM/YYYY): ")
 
+	admin, err := user.NewAdmin("a@gmail.com", "123")
+
+	admin.OutputUserDetail()
+	admin.ClearUserName()
+
 	user, err := user.New(firstName, lastName, birthDate)
 
 	if err != nil {
