@@ -24,11 +24,11 @@ func main() {
 		createdAi: time.Now(),
 	}
 
-	outputUserDetail(user)
+	outputUserDetail(&user)
 
 }
 
-func outputUserDetail(user User) {
+func outputUserDetail(user *User) {
 	fmt.Println(user.firstName, user.lastName, user.birthDate)
 }
 
