@@ -28,14 +28,9 @@ func New(title, content string) (*Note, error) {
 
 func (note Note) Display() {
 	fmt.Printf("Note titled: %v following this content: \n\n%v\n", note.Title, note.Content)
-	err := note.Savefile()
-	if err != nil {
-		fmt.Println("Saved failed")
-	}
-	fmt.Println("Saved succeed")
 }
 
-func (note Note) Savefile() error {
+func (note Note) Save() error {
 	fileName := strings.ReplaceAll(note.Title, " ", "_")
 	fileName = strings.ToLower(fileName) + ".json"
 
