@@ -6,13 +6,13 @@ type TransformFn func(int) int
 
 func main() {
 	numbers := []int{1, 2, 3, 4}
-	doubled := transformNumbers(&numbers, double)
-	tripled := transformNumbers(&numbers, triple)
+	doubled := transformNumbers(&numbers)
+	tripled := transformNumbers(&numbers)
 	fmt.Println(doubled)
 	fmt.Println(tripled)
 }
 
-func transformNumbers(numbers *[]int, transform TransformFn) []int {
+func transformNumbers(numbers *[]int) []int {
 	doubleNumbers := []int{}
 
 	for _, v := range *numbers {
