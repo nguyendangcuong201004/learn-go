@@ -2,27 +2,40 @@ package main
 
 import "fmt"
 
-type TransformFn func(int) int
+type transformFn func(int) int
 
 func main() {
 	numbers := []int{1, 2, 3, 4}
-	doubled := transformNumbers(&numbers)
-	tripled := transformNumbers(&numbers)
+	moreNumbers := []int{5, 1, 2}
+	doubled := transformerNumbers(&numbers, double)
+	tripled := transformerNumbers(&numbers, triple)
+
 	fmt.Println(doubled)
 	fmt.Println(tripled)
+
+	transformerFn1 := getTransformerFunction(&numbers)
+	transformerFn2 := getTransformerFunction(&moreNumbers)
+
+	transformedNumbers := transformerNumbers(&numbers, transformerFn1)
+	moreTransformedNumbers := transformerNumbers(&numbers, transformerFn2)
+
+	fmt.Println(transformedNumbers)
+	fmt.Println(moreTransformedNumbers)
+
 }
 
-func transformNumbers(numbers *[]int) []int {
-	doubleNumbers := []int{}
+func transformerNumbers(numbers *[]int, transform transformFn) []int {
+	dNumbers := []int{}
 
-	for _, v := range *numbers {
-		doubleNumbers = append(doubleNumbers, getTransformerFunction(numbers)(v))
+	for _, val := range *numbers {
+		dNumbers = append(dNumbers, transform(val))
 	}
-	return doubleNumbers
+
+	return dNumbers
 }
 
-func getTransformerFunction(numbers *[]int) TransformFn {
-	if (*numbers)[0] == 1 {
+func getTransformerFunction(number *[]int) transformFn {
+	if (*number)[0] == 1 {
 		return double
 	} else {
 		return triple
