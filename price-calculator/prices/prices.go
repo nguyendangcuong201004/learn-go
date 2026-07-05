@@ -38,12 +38,16 @@ func NewTaxIncludedPriceJob(iom iomanager.IOManager, taxRate float64) *TaxInclud
 	}
 }
 
-func (job TaxIncludedPriceJob) Process() error { // method
+func (job TaxIncludedPriceJob) Process(doneChan chan bool, errorChan chan error) { // method
 
 	err := job.LoadData()
 
+	// errorChan <- errors.New("An Error!")
+
 	if err != nil {
-		return err
+		// return err
+		errorChan <- err
+		return
 	}
 
 	result := make(map[string]string)
@@ -53,6 +57,6 @@ func (job TaxIncludedPriceJob) Process() error { // method
 	}
 
 	job.TaxIncludedPrices = result
-
-	return job.IOManager.WriteResult(job)
+	job.IOManager.WriteResult(job)
+	doneChan <- true
 }
